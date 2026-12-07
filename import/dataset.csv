@@ -1,0 +1,19 @@
+kode_alternatif,nama_alternatif,keterangan,2020,2021,2022,2023,2024
+A001,"Pertanian, Kehutanan, dan Perikanan",,3.19,4.80,6.24,3.16,2.00
+A002,Pertambangan dan Penggalian,,-0.28    ,0.56,4.62,3.65,1.12
+A003,Industri Pengolahan,,-1.85  ,1.42, 2.67,4.19 ,5.71
+A004,Pengadaan Listrik dan Gas,,5.53   , 3.39,3.47,2.71,4.67 
+A005,"Pengadaan Air, Pengolahan Sampah, Limbah dan
+Daur Ulang",,-0.31    ,2.31,0.36,2.20,2.05 
+A006,Konstruksi,,-4.41  , 0.05, 0.90,2.83,-0.42 
+A007,Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor,,1.50    ,3.60, 6.52,5.92,4.14
+A008,Transportasi dan Pergudangan,,-3.24     ,-0.57,3.97,1.74,2.04
+A009,Penyediaan Akomodasi dan Makan Minum,,-5.75     ,-0.03,4.39,7.45,5.72
+A010,Informasi dan Komunikasi,,7.47    ,7.04,4.56,6.08,5.60 
+A011,Jasa Keuangan dan Asuransi,,0.38 ,2.91 , 4.06,6.26 , 4.18
+A012,Real Estat,,1.66     ,0.28,2.56,2.90,2.29
+A013,Jasa Perusahaan,,0.33     ,-0.31,3.67,4.86,2.20
+A014,"Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib",,-0.32   , -0.47,-0.08,1.39,10.57 
+A015,Jasa Pendidikan,,3.28    ,1.01,3.02,3.44,3.39 
+A016,Jasa Kesehatan dan Kegiatan Sosial,,-0.60   ,-1.01, 5.53,6.51, 6.95
+A017,Jasa lainnya,,-0.47   ,2.18 ,7.40,11.95,7.92 

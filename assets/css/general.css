@@ -1,0 +1,700 @@
+/* =========================================================
+   GENERAL — SISTEM ANALISIS FCM
+   Fakultas Teknik Universitas Asahan
+   ========================================================= */
+
+/* -----------------------------------------
+   RESET & BASE
+   ----------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #EEF4F4;
+    color: #2C4A4A;
+}
+
+/* -----------------------------------------
+   LAYOUT UTAMA
+   ----------------------------------------- */
+.una-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* -----------------------------------------
+   SIDEBAR
+   ----------------------------------------- */
+.una-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #0D7A78 0%, #004C4C 60%, #001A1A 100%);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1000;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+    border-right: 1px solid rgba(244, 180, 26, 0.2);
+}
+
+/* Mode collapsed — sidebar menyempit jadi hanya ikon */
+.una-sidebar.collapsed {
+    width: 64px;
+}
+
+/* Brand */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 14px;
+    min-height: 70px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    border-radius: 10px;
+    background: #FFFFFF;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.una-sidebar.collapsed .sidebar-brand-text {
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: none;
+}
+
+.sidebar-brand-title {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+}
+
+.sidebar-brand-sub {
+    color: #F4B41A;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Divider */
+.sidebar-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(244, 180, 26, 0.4), transparent);
+    margin: 0 12px 8px;
+    flex-shrink: 0;
+}
+
+/* Nav */
+.sidebar-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0 8px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 3px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(244, 180, 26, 0.3);
+    border-radius: 2px;
+}
+
+.sidebar-nav-label {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 10px 10px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s ease, height 0.2s ease, padding 0.2s ease;
+}
+
+.una-sidebar.collapsed .sidebar-nav-label {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none !important;
+    border-radius: 10px;
+    margin-bottom: 2px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+
+.sidebar-link i {
+    font-size: 15px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-link span {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    overflow: hidden;
+}
+
+.una-sidebar.collapsed .sidebar-link span {
+    opacity: 0;
+    transform: translateX(-8px);
+    width: 0;
+    pointer-events: none;
+}
+
+.una-sidebar.collapsed .sidebar-link {
+    padding: 10px;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF !important;
+}
+
+.una-sidebar:not(.collapsed) .sidebar-link:hover {
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    background: rgba(244, 180, 26, 0.15);
+    color: #F4B41A !important;
+}
+
+.una-sidebar:not(.collapsed) .sidebar-link.active {
+    border-left: 3px solid #F4B41A;
+    padding-left: 9px;
+}
+
+.una-sidebar.collapsed .sidebar-link.active {
+    border-bottom: 2px solid #F4B41A;
+}
+
+.sidebar-link.active i {
+    color: #F4B41A;
+}
+
+/* Tooltip saat collapsed */
+.una-sidebar.collapsed .sidebar-link::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #001A1A;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    border: 1px solid rgba(244, 180, 26, 0.25);
+    z-index: 1100;
+}
+
+.una-sidebar.collapsed .sidebar-link:hover::after {
+    opacity: 1;
+}
+
+.sidebar-logout {
+    color: rgba(255, 160, 160, 0.8) !important;
+    border: 1px solid rgba(255, 100, 100, 0.2);
+}
+
+.sidebar-logout:hover {
+    background: rgba(220, 60, 60, 0.15) !important;
+    color: #FF8080 !important;
+    border-color: rgba(255, 100, 100, 0.35);
+}
+
+/* User info */
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    margin: 6px 8px 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: padding 0.3s ease;
+}
+
+.una-sidebar.collapsed .sidebar-user {
+    padding: 10px;
+    justify-content: center;
+    margin: 6px 8px 10px;
+}
+
+.sidebar-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F4B41A, #D69E15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #003333;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.una-sidebar.collapsed .sidebar-user-info {
+    opacity: 0;
+    width: 0;
+    transform: translateX(-8px);
+    pointer-events: none;
+}
+
+.sidebar-user-name {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+}
+
+/* Overlay mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
+/* -----------------------------------------
+   MAIN AREA
+   ----------------------------------------- */
+.una-main-area {
+    margin-left: 240px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Saat sidebar collapsed, geser main area ke kiri */
+.una-layout.sidebar-collapsed .una-main-area {
+    margin-left: 64px;
+}
+
+/* -----------------------------------------
+   TOPBAR
+   ----------------------------------------- */
+.una-topbar {
+    height: 58px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #D8EAEA;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Tombol toggle — selalu tampil di desktop maupun mobile */
+.topbar-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid #C8DEDE;
+    border-radius: 7px;
+    padding: 7px 9px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.topbar-toggle:hover {
+    background: #EEF9F8;
+    border-color: #138D8B;
+}
+
+.topbar-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #138D8B;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+/* Animasi hamburger → X saat aktif (mode mobile open) */
+.topbar-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.topbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.topbar-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.topbar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0A5C5A;
+    flex: 1;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #EEF9F8;
+    color: #138D8B;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #C0E0DF;
+}
+
+/* -----------------------------------------
+   KONTEN
+   ----------------------------------------- */
+.una-main {
+    flex: 1;
+    padding: 28px 28px 16px;
+}
+
+.una-content {
+    max-width: 1100px;
+}
+
+/* Panel */
+.panel {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07) !important;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.panel-heading {
+    background: linear-gradient(135deg, #138D8B, #0A6B69) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 14px 20px !important;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.panel-body {
+    padding: 22px 20px !important;
+    background: #FFFFFF;
+}
+
+.panel-footer {
+    background: #F8FAFA !important;
+    border-top: 1px solid #E8F0F0 !important;
+    padding: 12px 20px !important;
+}
+
+.panel-footer .pagination {
+    margin: 0;
+}
+
+/* Tabel */
+.table thead tr th {
+    background: linear-gradient(135deg, #138D8B, #0A6B69);
+    color: #FFFFFF !important;
+    border: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 14px !important;
+    white-space: nowrap;
+}
+
+.table tbody tr td {
+    vertical-align: middle !important;
+    padding: 11px 14px !important;
+    font-size: 13.5px;
+    color: #2C4A4A;
+    border-color: #E8F0F0 !important;
+}
+
+.table tbody tr:hover td {
+    background-color: #F0FAF9 !important;
+}
+
+.table tbody tr:nth-child(even) td {
+    background-color: #F8FAFA;
+}
+
+.table .thumbnail {
+    margin: 0;
+}
+
+/* Tombol */
+.btn-primary {
+    background: linear-gradient(135deg, #138D8B, #0A6B69) !important;
+    border: none !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 3px 10px rgba(19, 141, 139, 0.3) !important;
+    transition: all 0.25s ease !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #16A8A6, #138D8B) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(19, 141, 139, 0.4) !important;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #F4B41A, #D69E15) !important;
+    border: none !important;
+    border-radius: 7px !important;
+    color: #003333 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 3px 10px rgba(244, 180, 26, 0.3) !important;
+    transition: all 0.25s ease !important;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #FFCB3A, #F4B41A) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(244, 180, 26, 0.4) !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #E05252, #C0392B) !important;
+    border: none !important;
+    border-radius: 7px !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+}
+
+.btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(192, 57, 43, 0.4) !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #27AE60, #1E8449) !important;
+    border: none !important;
+    border-radius: 7px !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+}
+
+.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(39, 174, 96, 0.4) !important;
+}
+
+/* Form */
+.form-control {
+    border: 1.5px solid #C8DEDE !important;
+    border-radius: 8px !important;
+    height: 42px !important;
+    font-size: 14px !important;
+    color: #2C4A4A !important;
+    transition: border-color 0.25s, box-shadow 0.25s !important;
+    box-shadow: none !important;
+}
+
+.form-control:focus {
+    border-color: #138D8B !important;
+    box-shadow: 0 0 0 3px rgba(19, 141, 139, 0.15) !important;
+    outline: none !important;
+}
+
+/* Alert */
+.alert {
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #D5F5E3, #A9DFBF) !important;
+    color: #1E6B3A !important;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #FADBD8, #F1948A) !important;
+    color: #922B21 !important;
+}
+
+/* Page header */
+.page-header {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #D8EAEA;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    margin-top: 0;
+    font-size: 22px;
+    color: #0A5C5A;
+    font-weight: 700;
+}
+
+/* Utilities */
+.mtop  { margin-top: 10px; }
+.nw    { white-space: nowrap; }
+.aw    { width: auto; }
+.oxa   { overflow-x: auto; }
+
+.nav-tabs {
+    margin-bottom: 20px;
+}
+
+.panel .oxa {
+    margin: -1px;
+}
+
+.oxa .table {
+    margin-bottom: 0;
+}
+
+.panel .oxa .table thead tr:first-child th {
+    border-bottom: 0;
+}
+
+/* -----------------------------------------
+   FOOTER
+   ----------------------------------------- */
+.una-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #D8EAEA;
+    padding: 14px 28px;
+}
+
+.una-footer-inner {
+    color: #7A9E9E;
+    font-size: 12px;
+}
+
+/* -----------------------------------------
+   RESPONSIVE — MOBILE
+   ----------------------------------------- */
+@media (max-width: 768px) {
+    /* Di mobile, sidebar tersembunyi di kiri (geser) */
+    .una-sidebar {
+        width: 240px;
+        transform: translateX(-100%);
+    }
+
+    /* Saat open (mobile), geser masuk */
+    .una-sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Pastikan mode collapsed tidak berlaku di mobile */
+    .una-sidebar.collapsed {
+        width: 240px;
+        transform: translateX(-100%);
+    }
+
+    .una-sidebar.collapsed.open {
+        transform: translateX(0);
+    }
+
+    /* Main area selalu full width di mobile */
+    .una-main-area {
+        margin-left: 0 !important;
+    }
+
+    .una-layout.sidebar-collapsed .una-main-area {
+        margin-left: 0 !important;
+    }
+
+    .una-main {
+        padding: 20px 16px 12px;
+    }
+
+    .una-footer {
+        padding: 14px 16px;
+    }
+
+    /* Sembunyikan tooltip di mobile */
+    .una-sidebar.collapsed .sidebar-link::after {
+        display: none;
+    }
+}
